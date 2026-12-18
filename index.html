@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>光影博物馆 · 山水与鲲鹏</title>
+  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#14171a">
+</head>
+<body>
+  <div id="app">
+    <canvas id="museum-canvas" tabindex="0" aria-label="3D 光影博物馆。按 M 漫游，按 E 打开展台，按 Esc 退出"></canvas>
+
+    <!-- 顶部极简导览条 -->
+    <header class="topbar" id="topbar">
+      <div class="brand">
+        <span class="brand-seal" aria-hidden="true">光</span>
+        <div class="brand-text">
+          <strong>光影博物馆</strong>
+          <span>MUSEUM OF LIGHT &amp; SHADOW</span>
+        </div>
+      </div>
+
+      <nav class="view-nav" id="viewNav" aria-label="展厅导览机位">
+        <button type="button" data-view="overview" aria-pressed="true">序厅总览</button>
+        <button type="button" data-view="shanshui" aria-pressed="false">一号厅 · 山水</button>
+        <button type="button" data-view="console" aria-pressed="false">山水控制台</button>
+        <button type="button" data-view="kunpeng" aria-pressed="false">二号厅 · 鲲鹏</button>
+        <button type="button" data-view="tankTop" aria-pressed="false">水箱俯视</button>
+      </nav>
+
+      <div class="mode-switch" role="group" aria-label="漫游模式">
+        <button type="button" id="modeGuided" aria-pressed="true" title="一键平滑运镜导览">导览运镜</button>
+        <button type="button" id="modeFree" aria-pressed="false" title="移动鼠标环顾，WASD 行走，Esc 释放鼠标">自由漫游 <kbd>M</kbd></button>
+      </div>
+    </header>
+
+    <div id="reticle" hidden aria-hidden="true"><span id="aimPrompt"></span></div>
+    <div class="roam-hint" id="roamHint" hidden>
+      <span>移动鼠标环顾</span><span><kbd>WASD</kbd> 行走</span><span><kbd>Shift</kbd> 加速</span>
+      <span>滚轮升降</span><span id="roamStation" hidden><kbd>空格</kbd> 演示　<kbd>E</kbd> 打开展台</span><span><kbd>Esc</kbd> 释放鼠标</span>
+    </div>
+    <button type="button" id="galleryPlay" class="gallery-play" hidden>
+      <span id="galleryPlayText"></span><kbd>空格</kbd>
+    </button>
+    <button type="button" id="stationHint" class="station-hint" hidden aria-haspopup="dialog">
+      <span id="stationHintText"></span><kbd>E</kbd>
+    </button>
+
+    <!-- 序厅总览底部导览卡片 -->
+    <section class="overview-dock" id="overviewDock">
+      <div class="overview-intro">
+        <h1>一束光，两种物理诗学</h1>
+        <p>点击空白处或按 M 进入自由视角，移动鼠标环顾，按 WASD 行走。</p>
+      </div>
+      <div class="overview-actions">
+        <button type="button" class="dock-btn" data-jump="shanshui">← 一号厅 · 山水</button>
+        <button type="button" class="dock-btn teal" data-jump="kunpeng">二号厅 · 鲲鹏 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 一号厅：山水 · 刚体光影厅 HUD ==================== -->
+    <aside class="exhibit-drawer" id="shanshuiDrawer" hidden role="dialog" aria-label="山水文字与手绘">
+      <div class="drawer-header">
+        <div class="exhibit-title">
+          <span class="mini-seal" id="ssSeal">山水</span>
+          <div>
+            <h2>光影创作 <span id="ssTitle">山水</span></h2>
+            <small id="ssCraft">青灰叠石</small>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="ssCollapseBtn" title="关闭创作面板 (Esc)">完成</button>
+      </div>
+
+      <div class="drawer-body" id="ssDrawerBody">
+        <section class="panel-block">
+          <button type="button" class="sketch-entry" id="ssOpenPad" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 14 16 3a2 2 0 0 1 3 3L8 17l-4 1zM14 5l3 3M3 21h18"/></svg>
+            <span><strong>手绘画板</strong><small>改画当前作品，或新绘 2–4 面投影</small></span><b>↗</b>
+          </button>
+        </section>
+        <section class="panel-block">
+          <label for="ssCustomInput" class="block-label">输入 2–4 个汉字、字母或 Emoji</label>
+          <form id="ssCustomForm" class="custom-form" novalidate>
+            <input id="ssCustomInput" type="text" maxlength="48" autocomplete="off" spellcheck="false" placeholder="例如 云雨、🦋🌸">
+            <button type="submit" class="accent-btn">生成</button>
+          </form>
+          <div class="sample-row" id="ssSamples">
+            <button type="button" data-sample="🦋🌸">🦋🌸</button>
+            <button type="button" data-sample="🐼😎">🐼😎</button>
+            <button type="button" data-sample="🐈🐟">🐈🐟</button>
+            <button type="button" data-sample="🦋梦">🦋梦</button>
+            <button type="button" data-sample="☀️🌙⭐">☀️🌙⭐</button>
+            <button type="button" data-sample="云雨">云雨</button>
+            <button type="button" data-sample="春夏秋冬">春夏秋冬</button>
+          </div>
+          <div class="form-msg" id="ssCustomMsg" role="status"></div>
+        </section>
+
+        <section class="panel-block">
+          <div class="block-label">馆藏作品</div>
+          <div class="chip-grid" id="ssWorks"></div>
+        </section>
+
+        <section class="panel-block two-col">
+          <div>
+            <div class="block-label">宋瓷窑变釉色 · <b id="ssGlazeName">青灰</b></div>
+            <div class="glaze-row" id="ssGlazes" role="radiogroup"></div>
+          </div>
+          <div>
+            <div class="block-label">图像提取风格</div>
+            <div class="seg-group" id="ssStyles" role="radiogroup">
+              <button type="button" data-style="auto" aria-pressed="true">自动</button>
+              <button type="button" data-style="silhouette" aria-pressed="false">剪影</button>
+              <button type="button" data-style="woodcut" aria-pressed="false">版画</button>
+            </div>
+          </div>
+        </section>
+        <div class="orb-tip">
+          <span class="dot"></span><span id="ssPhase" role="status"></span>
+          <button type="button" id="ssReplay" class="mini-btn">重演成形</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 一号厅底部角度刻度条 -->
+    <div class="bottom-bar" id="shanshuiBar" hidden>
+      <button type="button" class="play-btn" id="ssPlayBtn" aria-pressed="false">▶ 自动巡游</button>
+      <div class="dial-track">
+        <input type="range" id="ssAngleRange" min="0" max="90" step="0.1" value="0" aria-label="巡游角度">
+        <div class="stop-pills" id="ssStopPills"></div>
+      </div>
+      <output class="readout" id="ssAngleReadout">0°</output>
+    </div>
+
+    <!-- ==================== 二号厅：鲲鹏 · 北冥水镜厅 HUD ==================== -->
+    <aside class="exhibit-drawer kunpeng" id="kunpengDrawer" hidden role="dialog" aria-label="鲲鹏图像编辑">
+      <div class="drawer-header">
+        <div class="exhibit-title">
+          <span class="mini-seal teal">北冥</span>
+          <div>
+            <h2>图像编辑</h2>
+            <small id="kpStatusSub">自由水波焦散逆向设计</small>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="kpCollapseBtn" title="关闭图像编辑 (Esc)">完成</button>
+      </div>
+
+      <div class="drawer-body" id="kpDrawerBody">
+        <!-- 目标组合与手绘改画 -->
+        <section class="panel-block image-controls">
+          <div class="row-between">
+            <label class="block-label" for="kpPairSelect">目标图案</label>
+            <select id="kpPairSelect" class="dark-select" aria-label="选择目标图案"></select>
+          </div>
+          <div class="targets-grid">
+            <div class="target-card">
+              <div class="row-between">
+                <button type="button" class="link-btn teal" id="kpJump0"><strong id="kpName0">鲲</strong> <span>1.00 s</span></button>
+                <button type="button" class="mini-btn" id="kpEdit0" aria-haspopup="dialog">改画</button>
+              </div>
+              <canvas id="kpMask0" width="512" height="256" class="mask-thumb"></canvas>
+              <div class="metrics"><span>r = <b id="kpR0">—</b></span><span>RMSE <b id="kpE0">—</b></span></div>
+            </div>
+            <div class="target-card gold">
+              <div class="row-between">
+                <button type="button" class="link-btn gold" id="kpJump1"><strong id="kpName1">鹏</strong> <span id="kpT1Label">2.00 s</span></button>
+                <button type="button" class="mini-btn" id="kpEdit1" aria-haspopup="dialog">改画</button>
+              </div>
+              <canvas id="kpMask1" width="512" height="256" class="mask-thumb"></canvas>
+              <div class="metrics"><span>r = <b id="kpR1">—</b></span><span>RMSE <b id="kpE1">—</b></span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 核心亮点：初始扰动可视化与激发演化 -->
+        <section class="panel-block highlight-box">
+          <div class="excite-row">
+            <button type="button" class="excite-btn" id="kpExciteBtn">✦ 激发初态并演化</button>
+            <button type="button" class="toggle-pill" id="kpInitVizBtn" aria-pressed="false">初态场 (A, ωB)</button>
+          </div>
+          <div class="phase-note" id="kpPhaseNote"></div>
+          <div class="init-legend" id="kpInitLegend" hidden>
+            <span><i class="swatch-up"></i>向上初速度 +ωB</span>
+            <span><i class="swatch-dn"></i>向下初速度 −ωB</span>
+            <span id="kpInitPeak">峰值 —</span>
+          </div>
+        </section>
+
+        <!-- 观察视图与光路 -->
+        <section class="panel-block">
+          <div class="row-between">
+            <div class="seg-group" id="kpViewModes">
+              <button type="button" data-kpview="pool" aria-pressed="true">3D 水箱</button>
+              <button type="button" data-kpview="light" aria-pressed="false">池底光斑</button>
+              <button type="button" data-kpview="water" aria-pressed="false">水面高度</button>
+            </div>
+            <button type="button" class="toggle-pill gold" id="kpRaysBtn" aria-pressed="false">55 条光路</button>
+          </div>
+        </section>
+
+        <!-- 反演算法与时间间隔 -->
+        <section class="panel-block">
+          <div class="block-label">岭回归反演与残差补偿</div>
+          <div class="seg-group wrap" id="kpInvModes">
+            <button type="button" data-mode="height_only" aria-pressed="false">仅波高</button>
+            <button type="button" data-mode="height_velocity" aria-pressed="true">波高+速度</button>
+            <button type="button" data-mode="refined" aria-pressed="false">极致清晰 ×2</button>
+            <button type="button" data-mode="balanced" aria-pressed="false">均衡 ×2</button>
+            <button type="button" data-mode="lasting" aria-pressed="false">持久 ×2</button>
+          </div>
+
+          <div class="row-between mt8">
+            <span class="block-label">成像间隔 · <b id="kpGapVal">1.00 s</b></span>
+            <div class="mini-seg" id="kpGapPresets">
+              <button type="button" data-gap="570" aria-pressed="false">0.57 s</button>
+              <button type="button" data-gap="820" aria-pressed="false">0.82 s</button>
+              <button type="button" data-gap="1000" aria-pressed="true">1.00 s</button>
+            </div>
+          </div>
+          <input type="range" id="kpGapRange" min="10" max="1500" step="10" value="1000" aria-label="成像间隔">
+
+          <div class="row-between mt8">
+            <span class="block-label">快门曝光</span>
+            <select id="kpShutterSelect" class="dark-select compact" aria-label="快门曝光">
+              <option value="0">瞬时（原始照度）</option>
+              <option value="240">1/240 s 曝光</option>
+              <option value="120">1/120 s 曝光</option>
+              <option value="60">1/60 s 曝光</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- 工具与导出 -->
+        <section class="panel-block action-strip">
+          <button type="button" class="mini-btn" id="kpCurveToggle" aria-pressed="false">实时曲线</button>
+          <button type="button" class="mini-btn" id="kpSavePng">保存 PNG</button>
+          <button type="button" class="mini-btn" id="kpSaveCsv">导出 CSV</button>
+          <button type="button" class="mini-btn" id="kpSaveNpy">原始 NPY</button>
+          <button type="button" class="mini-btn" id="kpResetBtn">重置</button>
+        </section>
+      </div>
+    </aside>
+
+    <!-- 55 条光路浮层读数 -->
+    <div class="ray-probe" id="kpRayProbe" hidden>
+      <strong id="kpRayTitle">最大偏移 · 1/55</strong>
+      <div><span>入射角</span><b id="kpRayInc">—</b></div>
+      <div><span>折射角</span><b id="kpRayRef">—</b></div>
+      <div><span>水平偏移</span><b id="kpRayOff">—</b></div>
+      <small>点击水面上任意光路交点切换检视</small>
+    </div>
+
+    <!-- 2D 光斑 / 水面高度浮层画布 -->
+    <div class="overlay-2d" id="kpOverlay2d" hidden>
+      <div class="overlay-2d-head">
+        <span id="kpOverlay2dTitle">池底光斑 · 512 × 256 原始照度渲染</span>
+        <button type="button" class="mini-btn" id="kpClose2d">返回 3D 水箱</button>
+      </div>
+      <canvas id="kpCanvas2d" width="512" height="256"></canvas>
+    </div>
+
+    <!-- 可折叠实时曲线面板（RMSE / 清晰窗口 / 间隔扫描） -->
+    <section class="curve-panel" id="kpCurvePanel" hidden aria-label="实时光学曲线">
+      <div class="curve-head">
+        <div class="seg-group" id="kpPlotTabs">
+          <button type="button" data-plot="rmse" aria-pressed="true">成像误差 RMSE</button>
+          <button type="button" data-plot="window" aria-pressed="false">清晰窗口</button>
+          <button type="button" data-plot="spacing" aria-pressed="false">间隔扫描</button>
+        </div>
+        <div class="curve-meta">
+          <span id="kpPlotStatus">采样中…</span>
+          <button type="button" class="mini-btn" id="kpCloseCurve">收起</button>
+        </div>
+      </div>
+      <div class="curve-canvas-wrap">
+        <canvas id="kpGraphCanvas"></canvas>
+        <div class="curve-tip" id="kpGraphTip" hidden></div>
+      </div>
+      <div class="curve-foot" id="kpCurveHint">点击曲线任意时刻即可跳转水波演化</div>
+    </section>
+
+    <!-- 二号厅底部时间轴控制条 -->
+    <div class="bottom-bar kunpeng" id="kunpengBar" hidden>
+      <div class="kp-transport-left">
+        <button type="button" class="play-btn teal" id="kpPlayBtn">▶ 播放</button>
+        <select id="kpRate" class="dark-select" aria-label="播放速度">
+          <option value="1">1×</option>
+          <option value="0.5">0.5×</option>
+          <option value="0.25">0.25×</option>
+        </select>
+        <button type="button" class="step-btn" id="kpPrevBtn" title="后退 5 ms">◀</button>
+        <output class="readout" id="kpTimeOut">1.000 s</output>
+        <button type="button" class="step-btn" id="kpNextBtn" title="前进 5 ms">▶</button>
+      </div>
+      <div class="dial-track">
+        <input type="range" id="kpClockRange" min="0" max="3000" step="5" value="1000" aria-label="演化时间（毫秒）">
+        <div class="stop-pills" id="kpAnchors">
+          <button type="button" data-at="0">0 s 初态</button>
+          <button type="button" id="kpAnchor0" data-at="1000">1 s 鲲</button>
+          <button type="button" id="kpAnchorMid" data-at="1500">1.5 s 散开</button>
+          <button type="button" id="kpAnchor1" data-at="2000">2 s 鹏</button>
+          <button type="button" data-at="3000">3 s</button>
+        </div>
+      </div>
+      <div class="kp-telemetry">
+        <span>最大坡度 <b id="kpSlopeOut">—</b></span>
+        <span>峰值 |h| <b id="kpAmpOut">—</b> mm</span>
+      </div>
+    </div>
+
+    <dialog id="ssPad" class="editor-dialog shadow-pad" aria-labelledby="ssPadTitle">
+      <div class="editor-box">
+        <header class="row-between">
+          <h3 id="ssPadTitle">山水 · 手绘画板</h3>
+          <button type="button" class="mini-btn" id="ssPadCancel">取消</button>
+        </header>
+        <div class="editor-tools">
+          <div class="seg-group">
+            <button type="button" id="ssPen" aria-pressed="true">画笔</button>
+            <button type="button" id="ssEraser" aria-pressed="false">橡皮</button>
+          </div>
+          <label class="brush-size">粗细 <input type="range" id="ssBrush" min="6" max="88" value="30"></label>
+          <button type="button" class="mini-btn" id="ssUndo" title="Ctrl+Z">撤销</button>
+          <button type="button" class="mini-btn" id="ssRedo" title="Ctrl+Shift+Z">重做</button>
+          <button type="button" class="mini-btn" id="ssClear">清空本面</button>
+        </div>
+        <div class="pad-layout">
+          <div class="pad-paper">
+            <canvas id="ssSketch" width="480" height="480" aria-label="绘制投影轮廓"></canvas>
+            <i id="ssCursor" hidden></i>
+          </div>
+          <div class="pad-faces">
+            <div id="ssFaces" role="group" aria-label="选择投影面"></div>
+            <div class="pad-count">
+              <button type="button" id="ssMore">＋ 加一面</button>
+              <button type="button" id="ssLess">移除本面</button>
+            </div>
+            <button type="button" id="ssBlank">新建空白双面</button>
+            <button type="button" id="ssLoad">载入当前作品</button>
+            <button type="button" id="ssExport">导出本面 PNG</button>
+          </div>
+        </div>
+        <footer class="row-between">
+          <small id="ssPadNote" class="form-msg" role="status"></small>
+          <button type="button" class="accent-btn" id="ssPadApply">生成雕塑</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- 手绘改画弹窗（支持画笔/橡皮/粗细/撤销/清空/导出灰度图/应用） -->
+    <dialog id="kpEditorDialog" class="editor-dialog" aria-labelledby="kpEditorTitle">
+      <div class="editor-box">
+        <div class="row-between">
+          <h3 id="kpEditorTitle">绘制第一幅目标图案</h3>
+          <button type="button" class="mini-btn" id="kpEditorCancel">取消</button>
+        </div>
+        <div class="editor-tools">
+          <div class="seg-group">
+            <button type="button" id="kpToolPen" aria-pressed="true">画笔</button>
+            <button type="button" id="kpToolEraser" aria-pressed="false">橡皮</button>
+          </div>
+          <label class="brush-size">笔触 <input type="range" id="kpBrushSize" min="4" max="42" value="18"></label>
+          <button type="button" class="mini-btn" id="kpToolUndo" disabled>撤销</button>
+          <button type="button" class="mini-btn" id="kpToolClear">清空</button>
+          <button type="button" class="mini-btn" id="kpToolSaveMask">导出灰度图</button>
+        </div>
+        <canvas id="kpSketchCanvas" width="512" height="256"></canvas>
+        <div class="row-between">
+          <small id="kpEditorNote" class="form-msg"></small>
+          <button type="button" class="accent-btn teal" id="kpEditorApply">应用并重新反演</button>
+        </div>
+      </div>
+    </dialog>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

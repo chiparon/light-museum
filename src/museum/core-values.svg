@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="3200" height="1200" viewBox="200 0 3200 1200" lang="zh-CN">
+  <title>社会主义核心价值观</title>
+  <desc>张玉轩、管锦泽、张汇智</desc>
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#eedcba"/>
+      <stop offset=".32" stop-color="#fff8e8"/>
+      <stop offset=".78" stop-color="#fbf3df"/>
+      <stop offset="1" stop-color="#e5d3b2"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#c03725"/>
+      <stop offset=".7" stop-color="#df6440"/>
+      <stop offset="1" stop-color="#f8c298"/>
+    </linearGradient>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#83998d"/>
+      <stop offset="1" stop-color="#ecdfc6" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="jade" x2=".25" y2="1">
+      <stop stop-color="#375652"/>
+      <stop offset=".55" stop-color="#688479"/>
+      <stop offset="1" stop-color="#eee6cc"/>
+    </linearGradient>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#162f30"/>
+      <stop offset="1" stop-color="#416461"/>
+    </linearGradient>
+    <filter id="wash" x="-2%" y="-4%" width="104%" height="108%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".018 .032" numOctaves="4" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="27" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <path id="bird" d="M-48 -16 Q-19 -18 0 0 Q18 -26 49 -26 Q23 -18 6 5 L2 10 -5 6 Q-20 -11 -48 -16" fill="#354641"/>
+    <path id="shore" d="M-10 590 Q116 514 166 562 T360 679 Q395 674 478 763 T613 828 Q729 913 802 902 T1005 965 Q1093 1017 1215 1029 Q909 1069 580 1040 L-10 1080Z"/>
+    <path id="peak" d="M3610 393 Q3501 419 3455 514 L3383 575 Q3331 555 3273 638 L3128 765 Q3020 809 2984 865 Q2885 919 2770 935 L2672 978 Q2543 1010 2480 1054 L3610 1090Z"/>
+    <g id="boat" fill="#433b2a">
+      <path d="M-82 0 Q-20 11 81 -2 L60 11 H-57Z"/>
+      <path d="M-7 4 V-131 H-4 V4Z"/>
+      <path d="M-12 -119 Q-23 -66 -64 -12 L-13 -22Z" fill="#997341"/>
+      <path d="M0 -98 Q13 -48 35 -17 L0 -23Z" fill="#b84a2e"/>
+    </g>
+    <g id="rule" stroke="#b88f51" stroke-width="2">
+      <path d="M-640 0 H-25 M25 0 H640"/>
+      <path d="M0 -9 9 0 0 9 -9 0Z" fill="#b88f51"/>
+    </g>
+  </defs>
+
+  <rect width="3600" height="1200" fill="url(#paper)"/>
+  <circle cx="947" cy="359" r="113" fill="url(#sun)"/>
+  <path d="M689 382 Q918 370 1060 382 Q932 386 689 382 M856 402 L1120 396 1163 402Z" fill="#fff7e2" opacity=".76"/>
+  <g filter="url(#wash)">
+    <path fill="url(#mist)" opacity=".56" d="M-20 282 Q166 333 222 406 L270 393 507 578 Q612 602 694 541 L796 481 851 496 900 468 Q935 489 960 542 L1123 705 Q805 802 361 770 L-20 700Z"/>
+    <path fill="url(#mist)" opacity=".62" d="M3620 302 Q3510 240 3421 329 L3295 448 3209 387 3172 398 3078 327 3023 384 3002 371 2861 586 2752 558 2632 695 2552 750 2491 836 3620 917Z"/>
+    <path fill="url(#mist)" d="M-20 365 L158 455 254 418 339 466 373 456 538 577 629 566 712 648 807 674 919 757 1052 783 1134 938 -20 991Z"/>
+    <path fill="url(#mist)" d="M3620 473 Q3373 606 3267 578 L3104 563 Q3018 646 2931 667 L2890 655 Q2810 694 2760 751 L2624 819 Q2591 857 2471 919 L3620 965Z"/>
+    <use xlink:href="#shore" fill="url(#jade)"/>
+    <use xlink:href="#peak" fill="url(#jade)"/>
+    <path fill="url(#ink)" d="M-20 657 Q54 695 103 767 L228 827 283 871 Q422 930 478 990 L693 1088 996 1128 1297 1225 H-20Z"/>
+    <path fill="url(#ink)" d="M3620 652 L3514 769 Q3362 821 3324 892 L3186 928 3086 1019 2945 1063 2816 1133 2283 1225 H3620Z"/>
+  </g>
+  <g fill="none" stroke="#c7a15f" stroke-width="2.6">
+    <path d="M0 594 Q116 516 166 562 T360 679 Q395 674 478 763 T613 828 Q729 913 802 902 T1005 965"/>
+    <path d="M3600 400 Q3501 419 3455 514 L3383 575 Q3331 555 3273 638 L3128 765 Q3020 809 2984 865 Q2885 919 2770 935"/>
+    <path d="M0 772 Q165 801 303 926 T625 1077 T1170 1200 M3600 778 Q3428 816 3301 944 T2927 1136 L2608 1200"/>
+    <path d="M556 1045 H1104 M777 1080 H1194 M908 1059 H1278 M2381 1065 H2850 M2533 1096 H2983 M2346 1112 H2664" opacity=".8"/>
+  </g>
+  <use xlink:href="#bird" transform="translate(2657 364) rotate(14) scale(.78)"/>
+  <use xlink:href="#bird" transform="translate(2754 323) rotate(-8) scale(.58)"/>
+  <use xlink:href="#bird" transform="translate(2823 381) rotate(17) scale(.42)"/>
+  <use xlink:href="#bird" transform="translate(2606 412) rotate(-4) scale(.38)"/>
+  <use xlink:href="#boat" transform="translate(2645 1050) scale(.74)"/>
+  <rect x="228" y="28" width="3144" height="1144" fill="none" stroke="#b99254" stroke-width="3"/>
+  <rect x="240" y="40" width="3120" height="1120" fill="none" stroke="#b99254" stroke-width="1"/>
+
+  <g text-anchor="middle" font-family="STSong, Songti SC, SimSun, Noto Serif CJK SC, serif" font-weight="bold">
+    <text x="1809" y="327" fill="#a02d20" font-size="134" letter-spacing="18" font-family="STKaiti, KaiTi, Kaiti SC, serif">社会主义核心价值观</text>
+    <use xlink:href="#rule" x="1800" y="383"/>
+    <g font-size="115" letter-spacing="8" fill="#213b37">
+      <text y="527"><tspan x="1294">富强</tspan><tspan x="1634">民主</tspan><tspan x="1974">文明</tspan><tspan x="2314">和谐</tspan></text>
+      <text y="678"><tspan x="1294">自由</tspan><tspan x="1634">平等</tspan><tspan x="1974">公正</tspan><tspan x="2314">法治</tspan></text>
+      <text y="829"><tspan x="1294">爱国</tspan><tspan x="1634">敬业</tspan><tspan x="1974">诚信</tspan><tspan x="2314">友善</tspan></text>
+    </g>
+    <use xlink:href="#rule" x="1800" y="883"/>
+    <g fill="#672e22" font-size="81" letter-spacing="6">
+      <text x="1383" y="998">张玉轩</text>
+      <text x="1803" y="998">管锦泽</text>
+      <text x="2223" y="998">张汇智</text>
+    </g>
+    <circle cx="1590" cy="968" r="7" fill="#b68d4d"/>
+    <circle cx="2010" cy="968" r="7" fill="#b68d4d"/>
+  </g>
+</svg>
